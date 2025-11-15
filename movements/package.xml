@@ -1,13 +1,22 @@
 <?xml version="1.0"?>
-<package>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
   <name>movements</name>
   <version>0.1.0</version>
   <description>Library for representing relative movements in space</description>
   <maintainer email="islerstefan@bluewin.ch">Stefan Isler</maintainer>
   <license>LGPLv3</license>
   <author email="islerstefan@bluewin.ch">Stefan Isler</author>
-  <buildtool_depend>catkin</buildtool_depend>
-  <build_depend>cmake_modules</build_depend>
-  <build_depend>angles</build_depend>
-  <run_depend>angles</run_depend>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>angles</depend>
+  <depend>eigen3_cmake_module</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 </package>

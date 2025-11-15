@@ -1,50 +1,52 @@
-cmake_minimum_required(VERSION 2.8.3)
+cmake_minimum_required(VERSION 3.8)
 project(ig_active_reconstruction_msgs)
-set(CMAKE_BUILD_TYPE Release)
 
-find_package(catkin REQUIRED COMPONENTS
-  cmake_modules
-  message_generation
-  geometry_msgs
-  sensor_msgs
-)
-add_message_files(
-  FILES
-  InformationGain.msg
-  InformationGainRetrievalCommand.msg
-  InformationGainRetrievalConfig.msg
-  MovementCostMsg.msg
-  SubWindow.msg
-  ViewMsg.msg
-  ViewSpaceMsg.msg
-)
+# Default to C++17
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+endif()
 
-add_service_files(
-  FILES
-  DeleteViews.srv
-  InformationGainCalculation.srv
-  MapMetricCalculation.srv
-  MovementCostCalculation.srv
-  MoveToOrder.srv
-  PclInput.srv
-  RetrieveData.srv
-  StringList.srv
-  ViewRequest.srv
-  ViewSpaceRequest.srv
-  ViewSpaceUpdate.srv
-)
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-generate_messages(
+# Find dependencies
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+
+# Generate messages
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/InformationGain.msg"
+  "msg/InformationGainRetrievalCommand.msg"
+  "msg/InformationGainRetrievalConfig.msg"
+  "msg/MovementCostMsg.msg"
+  "msg/SubWindow.msg"
+  "msg/ViewMsg.msg"
+  "msg/ViewSpaceMsg.msg"
+  "srv/DeleteViews.srv"
+  "srv/InformationGainCalculation.srv"
+  "srv/MapMetricCalculation.srv"
+  "srv/MovementCostCalculation.srv"
+  "srv/MoveToOrder.srv"
+  "srv/PclInput.srv"
+  "srv/RetrieveData.srv"
+  "srv/StringList.srv"
+  "srv/ViewRequest.srv"
+  "srv/ViewSpaceRequest.srv"
+  "srv/ViewSpaceUpdate.srv"
   DEPENDENCIES
-  std_msgs
-  geometry_msgs
-  sensor_msgs
+    std_msgs
+    geometry_msgs
+    sensor_msgs
 )
 
-catkin_package(
-  CATKIN_DEPENDS message_runtime
-)
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  ament_lint_auto_find_test_dependencies()
+endif()
 
-include_directories(include
-  ${catkin_INCLUDE_DIRS}
-)
+ament_package()

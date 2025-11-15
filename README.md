@@ -33,7 +33,21 @@ If you use this software in a scholarly work, please cite our journal paper:
 
 The ig_active_reconstruction implementation in this repository is research code, any fitness for a particular purpose is disclaimed.
 
-The code has been tested in Ubuntu 14.04 with ROS Indigo.
+## ROS2 Jazzy Migration (In Progress)
+
+This codebase has been migrated from ROS1 (Indigo) to ROS2 Jazzy. The migration includes:
+
+**Completed:**
+- ✅ Updated all package.xml files to ROS2 format 3
+- ✅ Converted build system from catkin to ament_cmake
+- ✅ Updated all CMakeLists.txt files for ROS2
+- ✅ Updated dependencies (roscpp → rclcpp, tf → tf2_ros, etc.)
+
+**In Progress:**
+- 🔄 C++ source code updates for ROS2 APIs (ros::NodeHandle → rclcpp::Node, logging macros, parameter APIs, etc.)
+
+**Testing:**
+The original code was tested in Ubuntu 14.04 with ROS Indigo. The ROS2 version targets Ubuntu 24.04 with ROS2 Jazzy.
 
 #### Licence
 
