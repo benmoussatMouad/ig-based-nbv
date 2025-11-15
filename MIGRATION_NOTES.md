@@ -18,6 +18,18 @@
 - ✅ Message and service definitions are ROS2 compatible (no changes needed)
 - ✅ CMake message generation updated to use `rosidl_generate_interfaces`
 
+### Launch Files
+- ✅ All XML launch files converted to Python format (.launch.py)
+- ✅ Updated 6 launch files:
+  - `ig_active_reconstruction_ros/launch/basic_view_planner.launch.py`
+  - `ig_active_reconstruction_octomap/launch/octomap_world_representation.launch.py`
+  - `example/flying_gazebo_stereo_cam/launch/simple_viewspace_module.launch.py`
+  - `example/flying_gazebo_stereo_cam/launch/flying_gazebo_stereo_cam.launch.py`
+  - `example/flying_gazebo_stereo_cam/launch/stereo_processing.launch.py`
+  - `example/flying_gazebo_stereo_cam/launch/robot_interface.launch.py`
+- ✅ Added launch file installation to CMakeLists.txt files
+- ⚠️ **Note**: Gazebo integration in ROS2 has changed significantly. The Gazebo-related launch files may need adjustment based on whether you're using Gazebo Classic or Gazebo (formerly Ignition)
+
 ## Remaining C++ Code Changes
 
 ### Files Requiring Updates (20+ files)

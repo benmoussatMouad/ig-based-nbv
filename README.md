@@ -42,9 +42,12 @@ This codebase has been migrated from ROS1 (Indigo) to ROS2 Jazzy. The migration 
 - ✅ Converted build system from catkin to ament_cmake
 - ✅ Updated all CMakeLists.txt files for ROS2
 - ✅ Updated dependencies (roscpp → rclcpp, tf → tf2_ros, etc.)
+- ✅ Converted all 6 launch files from XML to Python format
+- ✅ Updated launch file installation in build system
 
 **In Progress:**
 - 🔄 C++ source code updates for ROS2 APIs (ros::NodeHandle → rclcpp::Node, logging macros, parameter APIs, etc.)
+  - See MIGRATION_NOTES.md for detailed transformation guide
 
 **Testing:**
 The original code was tested in Ubuntu 14.04 with ROS Indigo. The ROS2 version targets Ubuntu 24.04 with ROS2 Jazzy.
